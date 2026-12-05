@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';"
+  />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lily Private Browser</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="titlebar">
+    <div id="brand" title="Lily Private Browser">
+      <img src="../assets/logo.svg" alt="Lily" width="20" height="20" />
+      <span>Lily</span>
+    </div>
+
+    <div id="tabs" role="tablist"></div>
+
+    <button id="new-tab" class="icon-btn titlebar-action" title="New tab (Ctrl+T)" aria-label="New tab">
+      <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+
+    <div id="window-controls">
+      <button id="win-min" class="win-btn" title="Minimize" aria-label="Minimize">
+        <svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 6h8" stroke="currentColor" stroke-width="1.3"/></svg>
+      </button>
+      <button id="win-max" class="win-btn" title="Maximize" aria-label="Maximize">
+        <svg viewBox="0 0 12 12" width="12" height="12"><rect x="2.5" y="2.5" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </button>
+      <button id="win-close" class="win-btn close" title="Close" aria-label="Close">
+        <svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="toolbar">
+    <div class="nav-group">
+      <button id="back" class="icon-btn" title="Back (Alt+Left)" aria-label="Back" disabled>
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="forward" class="icon-btn" title="Forward (Alt+Right)" aria-label="Forward" disabled>
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="reload" class="icon-btn" title="Reload (Ctrl+R)" aria-label="Reload">
+        <svg id="reload-icon" viewBox="0 0 24 24" width="18" height="18"><path d="M20 11a8 8 0 10-2.3 6.3M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="reload-spinner" class="spinner" hidden></span>
+      </button>
+    </div>
+
+    <div id="omnibox-wrap">
+      <span id="omnibox-icon" class="omnibox-icon" title="Private session">
+        <svg viewBox="0 0 24 24" width="15" height="15"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <input
+        id="omnibox"
+        type="text"
+        spellcheck="false"
+        autocomplete="off"
+        placeholder="Search privately or type a URL"
+        aria-label="Address and search bar"
+      />
+      <span id="omnibox-hint">private</span>
+    </div>
+
+    <button id="shield" class="shield-btn" title="Privacy protections" aria-label="Privacy protections">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="blocked-badge">0</span>
+    </button>
+  </div>
+
+  <main id="views"></main>
+
+  <div id="welcome" class="welcome" hidden>
+    <div class="welcome-inner">
+      <img src="../assets/logo.svg" alt="" width="64" height="64" />
+      <h1>Lily Private Browser</h1>
+      <p>What you browse is your business. Nothing is saved.</p>
+    </div>
+  </div>
+
+  <div id="privacy-panel" class="panel" hidden>
+    <div class="panel-head">
+      <strong>Privacy protections</strong>
+      <button id="panel-close" class="icon-btn small" aria-label="Close">✕</button>
+    </div>
+    <div class="panel-row"><span>Private session</span><span class="on">On</span></div>
+    <div class="panel-row"><span>History &amp; cookies saved</span><span class="off">Never</span></div>
+    <div class="panel-row"><span>Tracker &amp; ad requests blocked</span><span id="panel-blocked" class="on">0</span></div>
+    <div class="panel-row"><span>Do Not Track signal</span><span class="on">Sent</span></div>
+    <div class="panel-row"><span>Permissions (camera, mic, location)</span><span class="off">Denied</span></div>
+    <button id="clear-data" class="clear-btn">Clear private data now</button>
+    <p class="panel-foot" id="version-line">Lily 1.0.0</p>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

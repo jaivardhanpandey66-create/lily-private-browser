@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lily</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pond: #14302a;
+    --leaf: #2c5a4b;
+    --petal: #fdeff1;
+    --blush: #f3b8c4;
+    --stamen: #e8903a;
+    --ink: #fdeff1;
+    --muted: #a9c4ba;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Hanken Grotesk', system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at 50% 120%, var(--leaf), transparent 60%),
+      var(--pond);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  main { width: 100%; max-width: 560px; text-align: center; }
+
+  .lily { width: 84px; height: 84px; margin-bottom: 8px; }
+  .lily .p { transform-origin: 50px 60px; animation: open 1.4s ease-out both; }
+  .lily .p:nth-child(1) { --r: -62deg; }
+  .lily .p:nth-child(2) { --r: -31deg; }
+  .lily .p:nth-child(3) { --r: 0deg; }
+  .lily .p:nth-child(4) { --r: 31deg; }
+  .lily .p:nth-child(5) { --r: 62deg; }
+  @keyframes open { from { transform: rotate(0deg) scale(.4); opacity: 0; } to { transform: rotate(var(--r)) scale(1); opacity: 1; } }
+
+  .time { font-family: 'Young Serif', Georgia, serif; font-size: clamp(56px, 14vw, 96px); line-height: 1; letter-spacing: -0.02em; }
+  .greet { margin-top: 10px; color: var(--muted); font-size: 18px; }
+
+  form { margin-top: 36px; }
+  input[type=search] {
+    width: 100%; padding: 16px 22px; font: inherit; font-size: 17px;
+    color: var(--pond); background: var(--petal);
+    border: 2px solid transparent; border-radius: 999px; outline: none;
+  }
+  input[type=search]::placeholder { color: #6f8a80; }
+  input[type=search]:focus-visible { border-color: var(--stamen); }
+
+  .links { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .links a, .links button {
+    font: inherit; font-size: 15px; color: var(--ink); text-decoration: none;
+    padding: 9px 16px; border-radius: 999px; cursor: pointer;
+    background: rgba(253,239,241,.08); border: 1px solid rgba(243,184,196,.35);
+  }
+  .links a:hover, .links button:hover { background: rgba(243,184,196,.2); }
+  .links a:focus-visible, .links button:focus-visible { outline: 2px solid var(--stamen); outline-offset: 2px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; }
+  .chip .x { background: none; border: 0; padding: 0 2px; color: var(--muted); font-size: 16px; line-height: 1; }
+  .chip .x:hover { color: var(--blush); background: none; }
+  .add { border-style: dashed !important; color: var(--muted) !important; }
+
+  @media (prefers-reduced-motion: reduce) { .lily .p { animation: none; transform: rotate(var(--r)); } }
+</style>
+</head>
+<body>
+<main>
+  <svg class="lily" viewBox="0 0 100 100" aria-hidden="true">
+    <g>
+      <path class="p" d="M50 60 C38 40 40 18 50 8 C60 18 62 40 50 60Z" fill="#fdeff1"/>
+      <path class="p" d="M50 60 C38 40 40 18 50 8 C60 18 62 40 50 60Z" fill="#f3b8c4" opacity=".9"/>
+      <path class="p" d="M50 60 C38 40 40 18 50 8 C60 18 62 40 50 60Z" fill="#fdeff1"/>
+      <path class="p" d="M50 60 C38 40 40 18 50 8 C60 18 62 40 50 60Z" fill="#f3b8c4" opacity=".9"/>
+      <path class="p" d="M50 60 C38 40 40 18 50 8 C60 18 62 40 50 60Z" fill="#fdeff1"/>
+    </g>
+    <circle cx="50" cy="58" r="4" fill="#e8903a"/>
+    <path d="M18 80 Q50 66 82 80 Q50 92 18 80Z" fill="#2c5a4b"/>
+  </svg>
+
+  <div class="time" id="time" aria-live="off">--:--</div>
+  <p class="greet" id="greet"></p>
+
+  <form action="https://www.google.com/search" method="get">
+    <input type="search" name="q" placeholder="Search the web" aria-label="Search the web" autofocus>
+  </form>
+
+  <nav class="links" id="links" aria-label="Quick links"></nav>
+</main>
+
+<script>
+  const timeEl = document.getElementById('time');
+  const greetEl = document.getElementById('greet');
+  const linksEl = document.getElementById('links');
+  const STORE = 'lily.quicklinks.v1';
+
+  const DEFAULTS = [
+    { label: 'DuckDuckGo', url: 'https://duckduckgo.com/' },
+    { label: 'Wikipedia', url: 'https://en.wikipedia.org/' },
+    { label: 'GitHub', url: 'https://github.com/' },
+    { label: 'Reddit', url: 'https://www.reddit.com/' }
+  ];
+
+  // Clock and greeting
+  function tick() {
+    const d = new Date();
+    timeEl.textContent = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const h = d.getHours();
+    const part = h < 5 ? 'Still up' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : h < 21 ? 'Good evening' : 'Good night';
+    greetEl.textContent = part + '. What are we looking up?';
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  function safeUrl(value) {
+    try {
+      const raw = String(value || '').trim();
+      const u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(raw) ? raw : 'https://' + raw);
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return null;
+      return u.href;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function load() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORE));
+      if (Array.isArray(raw)) {
+        const cleaned = raw.map((item) => {
+          const url = safeUrl(item && item.url);
+          if (!url) return null;
+          const fallback = new URL(url).hostname.replace(/^www\./, '');
+          const label = item && typeof item.label === 'string' && item.label.trim()
+            ? item.label.trim().slice(0, 40)
+            : fallback;
+          return { label, url };
+        }).filter(Boolean);
+        if (cleaned.length) return cleaned;
+      }
+    } catch (e) {}
+    return DEFAULTS.map((x) => ({ label: x.label, url: x.url }));
+  }
+
+  let links = load();
+
+  function save() {
+    try {
+      localStorage.setItem(STORE, JSON.stringify(links));
+    } catch (e) {}
+  }
+
+  function render() {
+    linksEl.textContent = '';
+
+    links.forEach((link, index) => {
+      const chip = document.createElement('span');
+      chip.className = 'chip';
+
+      const a = document.createElement('a');
+      a.href = link.url;
+      a.textContent = link.label;
+
+      const x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'x';
+      x.textContent = '×';
+      x.setAttribute('aria-label', 'Remove ' + link.label);
+      x.addEventListener('click', () => {
+        links.splice(index, 1);
+        save();
+        render();
+      });
+
+      chip.append(a, x);
+      linksEl.appendChild(chip);
+    });
+
+    const add = document.createElement('button');
+    add.type = 'button';
+    add.className = 'add';
+    add.textContent = '+ Add';
+    add.addEventListener('click', addLink);
+    linksEl.appendChild(add);
+  }
+
+  function addLink() {
+    const input = prompt('Site URL', 'https://');
+    if (!input) return;
+    const url = safeUrl(input);
+    if (!url) {
+      alert('Please enter a valid http(s) URL.');
+      return;
+    }
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    const name = prompt('Name', host);
+    if (name === null) return;
+    links.push({ label: name.trim().slice(0, 40) || host, url });
+    save();
+    render();
+  }
+
+  render();
+</script>
+</body>
+</html>

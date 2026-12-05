@@ -1,0 +1,75 @@
+{
+  "name": "lily-private-browser",
+  "productName": "Lily Private Browser",
+  "version": "1.0.0",
+  "description": "A private-by-default browser built on Chromium (Electron). Incognito-only, tracker blocking, no history.",
+  "main": "src/main.js",
+  "author": "Lily Browser",
+  "license": "MIT",
+  "homepage": "https://jaivardhanpandey66-create.github.io/lily-private-browser/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jaivardhanpandey66-create/lily-private-browser.git"
+  },
+  "keywords": [
+    "browser",
+    "private-browser",
+    "chromium",
+    "electron",
+    "privacy",
+    "incognito"
+  ],
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "icons": "node scripts/render-icons.js",
+    "dist": "electron-builder",
+    "dist:linux": "electron-builder --linux",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "apk": "gradle -p android assembleDebug"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.lily.privatebrowser",
+    "productName": "Lily Private Browser",
+    "artifactName": "Lily-Private-Browser-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "assets/icon.png",
+      "assets/logo.svg",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Network;WebBrowser"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.utilities"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

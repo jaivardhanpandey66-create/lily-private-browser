@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lily Private Browser — private by default</title>
+<meta name="description" content="Lily is a free, open-source private browser. Incognito-only, tracker blocking, no history. Available for Windows, macOS, Linux and Android.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pond: #14302a;
+    --pond-deep: #0d211c;
+    --leaf: #2c5a4b;
+    --petal: #fdeff1;
+    --blush: #f3b8c4;
+    --stamen: #e8903a;
+    --ink: #fdeff1;
+    --muted: #a9c4ba;
+    --line: rgba(243, 184, 196, 0.22);
+    --card: rgba(253, 239, 241, 0.045);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Hanken Grotesk', system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1100px 700px at 50% -10%, rgba(44, 90, 75, 0.55), transparent 60%),
+      radial-gradient(900px 600px at 85% 110%, rgba(243, 184, 196, 0.08), transparent 60%),
+      var(--pond-deep);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  .wrap { width: min(1120px, 92vw); margin: 0 auto; }
+
+  header {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(14px);
+    background: rgba(13, 33, 28, 0.72);
+    border-bottom: 1px solid rgba(243, 184, 196, 0.12);
+  }
+  nav { display: flex; align-items: center; gap: 18px; height: 66px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .2px; text-decoration: none; }
+  .brand svg { width: 30px; height: 30px; }
+  nav .spacer { flex: 1; }
+  nav a.navlink { color: var(--muted); text-decoration: none; font-size: 14.5px; padding: 8px 4px; }
+  nav a.navlink:hover { color: var(--ink); }
+  .ghost-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    text-decoration: none; font-size: 14px; font-weight: 600;
+    padding: 9px 16px; border-radius: 999px;
+    border: 1px solid var(--line); background: rgba(253,239,241,.05);
+  }
+  .ghost-btn:hover { background: rgba(243,184,196,.14); }
+
+  .hero { padding: 84px 0 64px; text-align: center; position: relative; }
+  .hero .lily { width: 118px; height: 118px; margin-bottom: 10px; filter: drop-shadow(0 18px 50px rgba(232,144,58,.18)); }
+  .lily .p { transform-origin: 50px 60px; animation: open 1.4s cubic-bezier(.2,.8,.2,1) both; }
+  .lily .p:nth-child(1) { --r: -62deg; }
+  .lily .p:nth-child(2) { --r: -31deg; animation-delay: .06s; }
+  .lily .p:nth-child(3) { --r: 0deg; animation-delay: .12s; }
+  .lily .p:nth-child(4) { --r: 31deg; animation-delay: .18s; }
+  .lily .p:nth-child(5) { --r: 62deg; animation-delay: .24s; }
+  @keyframes open {
+    from { transform: rotate(0deg) scale(.35); opacity: 0; }
+    to { transform: rotate(var(--r)) scale(1); opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lily .p { animation: none; transform: rotate(var(--r)); }
+    html { scroll-behavior: auto; }
+  }
+
+  h1 {
+    font-family: 'Young Serif', Georgia, serif;
+    font-size: clamp(40px, 7vw, 72px);
+    line-height: 1.04; letter-spacing: -0.02em; font-weight: 400;
+  }
+  h1 .accent { color: var(--blush); }
+  .tagline { margin: 18px auto 0; max-width: 620px; color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
+  .hero-badges { margin-top: 26px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: .6px; text-transform: uppercase;
+    color: var(--blush); background: rgba(243,184,196,.08);
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--stamen); box-shadow: 0 0 10px var(--stamen); }
+
+  .downloads { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+  .dl {
+    display: flex; align-items: center; gap: 11px;
+    min-width: 172px; padding: 12px 18px; border-radius: 14px;
+    text-decoration: none;
+    background: var(--petal); color: var(--pond);
+    font-weight: 700; font-size: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.22);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .dl:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(0,0,0,.3); }
+  .dl svg { flex-shrink: 0; }
+  .dl small { display: block; font-weight: 500; font-size: 11.5px; opacity: .68; line-height: 1.2; }
+  .dl .txt { text-align: left; }
+  .dl.alt {
+    background: rgba(253,239,241,.06); color: var(--ink);
+    border: 1px solid var(--line); box-shadow: none;
+  }
+  .dl.alt:hover { background: rgba(243,184,196,.12); }
+  .dl.alt small { opacity: .7; }
+
+  .release-note { margin-top: 16px; font-size: 13px; color: var(--muted); min-height: 20px; }
+  .release-note a { color: var(--blush); }
+
+  section { padding: 64px 0; }
+  .kicker { color: var(--stamen); font-size: 12.5px; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 600; }
+  h2 { font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: clamp(28px, 4vw, 42px); line-height: 1.12; margin-top: 8px; letter-spacing: -.01em; }
+  .section-lead { color: var(--muted); max-width: 620px; margin-top: 12px; font-size: 16px; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px; padding: 24px;
+    transition: background .18s ease, transform .18s ease;
+  }
+  .card:hover { background: rgba(243,184,196,.08); transform: translateY(-3px); }
+  .card .icon {
+    width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+    background: linear-gradient(135deg, rgba(243,184,196,.22), rgba(44,90,75,.5));
+    border: 1px solid rgba(253,239,241,.08); margin-bottom: 16px;
+  }
+  .card h3 { font-size: 18px; margin-bottom: 7px; }
+  .card p { color: var(--muted); font-size: 14.5px; }
+
+  .grid-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
+  .feat {
+    display: flex; gap: 13px; align-items: flex-start;
+    padding: 18px; border-radius: 16px;
+    border: 1px solid rgba(243,184,196,.16);
+    background: rgba(253,239,241,.03);
+  }
+  .feat .fi {
+    width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px;
+    display: grid; place-items: center; color: var(--stamen);
+    background: rgba(232,144,58,.12); border: 1px solid rgba(232,144,58,.28);
+  }
+  .feat h4 { font-size: 15px; margin-bottom: 2px; }
+  .feat p { color: var(--muted); font-size: 13.5px; }
+
+  .download-table { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 30px; }
+  .platform {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 22px; text-align: center; text-decoration: none;
+    transition: border-color .18s ease, background .18s ease, transform .18s ease;
+  }
+  .platform:hover { border-color: rgba(243,184,196,.45); background: rgba(243,184,196,.07); transform: translateY(-3px); }
+  .platform .picon { height: 40px; display: grid; place-items: center; margin-bottom: 10px; color: var(--petal); }
+  .platform strong { display: block; font-size: 15px; }
+  .platform span { color: var(--muted); font-size: 12.5px; }
+
+  .privacy-strip {
+    margin-top: 16px; border-radius: 22px; padding: 26px 28px;
+    background: linear-gradient(135deg, rgba(44,90,75,.55), rgba(20,48,42,.4));
+    border: 1px solid var(--line);
+    display: flex; gap: 18px; align-items: center; flex-wrap: wrap;
+  }
+  .privacy-strip .big { font-family: 'Young Serif', Georgia, serif; font-size: 22px; flex: 1; min-width: 240px; }
+  .privacy-strip p { color: var(--muted); font-size: 14px; }
+
+  footer { border-top: 1px solid rgba(243,184,196,.14); padding: 30px 0 44px; color: var(--muted); font-size: 13.5px; }
+  footer .row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  footer .row .spacer { flex: 1; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+  .fineprint { margin-top: 14px; font-size: 12px; color: rgba(169,196,186,.7); max-width: 760px; }
+
+  @media (max-width: 900px) {
+    .cards, .grid-6 { grid-template-columns: 1fr 1fr; }
+    .download-table { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 620px) {
+    nav .navlink { display: none; }
+    .cards, .grid-6, .download-table { grid-template-columns: 1fr; }
+    .hero { padding-top: 56px; }
+    .dl { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M50 60 C38 40 40 18 50 8 C60 18 62 40 50 60Z" fill="#fdeff1"/>
+          <path d="M50 60 C38 40 40 18 50 8 C60 18 62 40 50 60Z" fill="#f3b8c4" opacity=".9" transform="rotate(-31 50 60)"/>
+          <path d="M50 60 C38 40 40 18 50 8 C60 18 62 40 50 60Z" fill="#fdeff1" transform="rotate(31 50 60)"/>
+          <path d="M50 60 C38 40 40 18 50 8 C60 18 62 40 50 60Z" fill="#f3b8c4" opacity=".9" transform="rotate(-62 50 60)"/>
+          <path d="M50 60 C38 40 40 18 50 8 C60 18 62 40 50 60Z" fill="#fdeff1" transform="rotate(62 50 60)"/>
+          <circle cx="50" cy="58" r="4" fill="#e8903a"/>
+        </svg>
+        Lily
+      </a>
+      <span class="spacer"></span>
+      <a class="navlink" href="#features">Features</a>
+      <a class="navlink" href="#download">Download</a>
+      <a class="navlink" href="#privacy">Privacy</a>
+      <a class="ghost-btn" href="https://github.com/jaivardhanpandey66-create/lily-private-browser" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.1 3.3 9.4 7.8 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.7 2.7 1.2 3.4.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+        GitHub
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <svg class="lily" viewBox="0 0 100 100" aria-hidden="true">
+      <g>
+        <path class="p" d="M50 60 C38 40 40 18 50 8 C60 18 62 40 50 60Z" fill="#fdeff1"/>
+        <path class="p" d="M50 60 C38 40 40 18 50 8 C60 18 62 40 50 60Z" fill="#f3b8c4" opacity=".9"/>
+        <path class="p" d="M50 60 C38 40 40 18 50 8 C60 18 62 40 50 60Z" fill="#fdeff1"/>
+        <path class="p" d="M50 60 C38 40 40 18 50 8 C60 18 62 40 50 60Z" fill="#f3b8c4" opacity=".9"/>
+        <path class="p" d="M50 60 C38 40 40 18 50 8 C60 18 62 40 50 60Z" fill="#fdeff1"/>
+      </g>
+      <circle cx="50" cy="58" r="4" fill="#e8903a"/>
+      <path d="M18 80 Q50 66 82 80 Q50 92 18 80Z" fill="#2c5a4b"/>
+    </svg>
+
+    <h1>Private by default.<br><span class="accent">Not an afterthought.</span></h1>
+    <p class="tagline">Lily is a free, open-source browser that starts in private mode, blocks trackers, and forgets you the moment you close it.</p>
+
+    <div class="hero-badges">
+      <span class="pill"><span class="dot"></span> Chromium engine</span>
+      <span class="pill">No history</span>
+      <span class="pill">Tracker blocking</span>
+      <span class="pill">Open source</span>
+    </div>
+
+    <div class="downloads">
+      <a class="dl" data-dl="win" href="https://github.com/jaivardhanpandey66-create/lily-private-browser/releases">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3v-6ZM11.5 4.3 21 3v8.5h-9.5v-7.2ZM3 12.5h7.5v7L3 18.5v-6ZM11.5 12.5H21V21l-9.5-1.3v-7.2Z"/></svg>
+        <span class="txt">Windows<small>Installer (.exe)</small></span>
+      </a>
+      <a class="dl" data-dl="mac" href="https://github.com/jaivardhanpandey66-create/lily-private-browser/releases">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16.4 12.8c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.7 1.1 8.9.7 1.1 1.6 2.3 2.8 2.2 1.1 0 1.5-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.4-.9-2.4-3.6ZM14.3 5.9c.6-.8 1.1-1.8 1-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2-.5 2.7-1.3Z"/></svg>
+        <span class="txt">macOS<small>Disk image (.dmg)</small></span>
+      </a>
+      <a class="dl" data-dl="linux" href="https://github.com/jaivardhanpandey66-create/lily-private-browser/releases">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.8-3.4 4.1 0 1.2 0 1.7-.6 2.6C7 10.2 5.5 12 5.5 15c0 .9.3 1.6.8 2.2-.6.4-1 .9-1 1.6 0 1.7 3 2.7 6.7 2.7s6.7-1 6.7-2.7c0-.7-.4-1.2-1-1.6.5-.6.8-1.3.8-2.2 0-3-1.5-4.8-2.5-6.3-.6-.9-.6-1.4-.6-2.6C15.4 3.8 14.2 2 12 2Zm-1.7 4.3c.4 0 .7.5.7 1.1s-.3 1.1-.7 1.1-.7-.5-.7-1.1.3-1.1.7-1.1Zm3.4 0c.4 0 .7.5.7 1.1s-.3 1.1-.7 1.1-.7-.5-.7-1.1.3-1.1.7-1.1ZM12 9.2c1 0 2 .5 2 1.1 0 .4-.6.7-1.3.9l.4 1.6c.1.4-1 .8-1.7.3l.9-2.7c-.7-.2-1.3-.5-1.3-.9 0-.6 1-1.1 2-1.1Z"/></svg>
+        <span class="txt">Linux<small>AppImage &amp; .deb</small></span>
+      </a>
+      <a class="dl alt" data-dl="android" href="https://github.com/jaivardhanpandey66-create/lily-private-browser/releases">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6 9h12v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9Zm-3 .5a1.5 1.5 0 0 1 3 0v5a1.5 1.5 0 0 1-3 0v-5Zm15 0a1.5 1.5 0 0 1 3 0v5a1.5 1.5 0 0 1-3 0v-5ZM7.5 3.2l.9 1.7A6.9 6.9 0 0 1 12 4c1.3 0 2.5.3 3.6.9l.9-1.7.9.5-.9 1.7A6 6 0 0 1 19 8H5a6 6 0 0 1 2.5-2.6l-.9-1.7.9-.5ZM9 6.2a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4Zm6 0a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4ZM8 20.5h2V22a1 1 0 0 1-2 0v-1.5Zm6 0h2V22a1 1 0 0 1-2 0v-1.5Z"/></svg>
+        <span class="txt">Android<small>APK download</small></span>
+      </a>
+    </div>
+
+    <p class="release-note" id="release-note">Downloads open the latest GitHub release.</p>
+  </section>
+
+  <section id="privacy" class="wrap">
+    <span class="kicker">The Lily difference</span>
+    <h2>Privacy you don't have to enable.</h2>
+    <p class="section-lead">Most browsers make incognito a mode. Lily makes it the only mode. There is no normal session to forget to switch to.</p>
+
+    <div class="cards">
+      <article class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3>Incognito only</h3>
+        <p>No persistent profile, no history on disk, no cookies left behind. Every window is a private session from the first second.</p>
+      </article>
+      <article class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg>
+        </div>
+        <h3>Tracker &amp; ad blocking</h3>
+        <p>Requests to known advertising, analytics and profiling networks are cancelled before they load. A counter shows how many were stopped.</p>
+      </article>
+      <article class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        </div>
+        <h3>Locked down</h3>
+        <p>Camera, microphone, location and other sensitive permissions are denied by default. Do&nbsp;Not&nbsp;Track and Global Privacy Control are sent with every request.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="features" class="wrap">
+    <span class="kicker">Small browser, sharp edges</span>
+    <h2>Everything you need. Nothing that follows you.</h2>
+
+    <div class="grid-6">
+      <div class="feat">
+        <div class="fi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+        <div><h4>Tabs</h4><p>Fast tabbed browsing with keyboard shortcuts and middle-click close.</p></div>
+      </div>
+      <div class="feat">
+        <div class="fi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h16M4 12l5-5M4 12l5 5"/></svg></div>
+        <div><h4>Smart address bar</h4><p>Type a URL or a question. Lily figures out which one you meant.</p></div>
+      </div>
+      <div class="feat">
+        <div class="fi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg></div>
+        <div><h4>Quick links</h4><p>A calm start page with a clock, greeting and your own shortcuts.</p></div>
+      </div>
+      <div class="feat">
+        <div class="fi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v10"/><path d="M8 9l4 4 4-4"/><rect x="4" y="16" width="16" height="4" rx="1.5"/></svg></div>
+        <div><h4>Clear on demand</h4><p>One button wipes the session's storage and cache instantly.</p></div>
+      </div>
+      <div class="feat">
+        <div class="fi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+        <div><h4>Desktop, properly</h4><p>Native installers for Windows, macOS and Linux, built from the same source.</p></div>
+      </div>
+      <div class="feat">
+        <div class="fi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 4h8l-1 3H9L8 4Z"/><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 12h6M9 16h4"/></svg></div>
+        <div><h4>Open source</h4><p>MIT licensed. Audit the code, fork it, or build your own binaries.</p></div>
+      </div>
+    </div>
+
+    <div class="privacy-strip" style="margin-top:28px">
+      <div class="big">Not a single byte of browsing history.</div>
+      <p>Close Lily and the session is gone. There is no profile to clean up, because Lily never writes one.</p>
+    </div>
+  </section>
+
+  <section id="download" class="wrap">
+    <span class="kicker">Get Lily</span>
+    <h2>Choose your platform.</h2>
+    <p class="section-lead">Every build is produced automatically from the public source by GitHub Actions. Unsigned builds may show a security prompt on Windows or macOS.</p>
+
+    <div class="download-table">
+      <a class="platform" data-dl="win" href="https://github.com/jaivardhanpandey66-create/lily-private-browser/releases">
+        <div class="picon"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M3 5.5 10.5 4.5v7H3v-6ZM11.5 4.3 21 3v8.5h-9.5v-7.2ZM3 12.5h7.5v7L3 18.5v-6ZM11.5 12.5H21V21l-9.5-1.3v-7.2Z"/></svg></div>
+        <strong>Windows</strong><span>Installer (.exe)</span>
+      </a>
+      <a class="platform" data-dl="mac" href="https://github.com/jaivardhanpandey66-create/lily-private-browser/releases">
+        <div class="picon"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M16.4 12.8c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.7 1.1 8.9.7 1.1 1.6 2.3 2.8 2.2 1.1 0 1.5-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.4-.9-2.4-3.6ZM14.3 5.9c.6-.8 1.1-1.8 1-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2-.5 2.7-1.3Z"/></svg></div>
+        <strong>macOS</strong><span>Disk image (.dmg)</span>
+      </a>
+      <a class="platform" data-dl="linux" href="https://github.com/jaivardhanpandey66-create/lily-private-browser/releases">
+        <div class="picon"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M12 2c-2.2 0-3.4 1.8-3.4 4.1 0 1.2 0 1.7-.6 2.6C7 10.2 5.5 12 5.5 15c0 .9.3 1.6.8 2.2-.6.4-1 .9-1 1.6 0 1.7 3 2.7 6.7 2.7s6.7-1 6.7-2.7c0-.7-.4-1.2-1-1.6.5-.6.8-1.3.8-2.2 0-3-1.5-4.8-2.5-6.3-.6-.9-.6-1.4-.6-2.6C15.4 3.8 14.2 2 12 2Z"/></svg></div>
+        <strong>Linux</strong><span>AppImage &amp; .deb</span>
+      </a>
+      <a class="platform" data-dl="android" href="https://github.com/jaivardhanpandey66-create/lily-private-browser/releases">
+        <div class="picon"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M6 9h12v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9Zm-3 .5a1.5 1.5 0 0 1 3 0v5a1.5 1.5 0 0 1-3 0v-5Zm15 0a1.5 1.5 0 0 1 3 0v5a1.5 1.5 0 0 1-3 0v-5ZM7.5 3.2l.9 1.7A6.9 6.9 0 0 1 12 4c1.3 0 2.5.3 3.6.9l.9-1.7.9.5-.9 1.7A6 6 0 0 1 19 8H5a6 6 0 0 1 2.5-2.6l-.9-1.7.9-.5Z"/></svg></div>
+        <strong>Android</strong><span>APK download</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>Lily Private Browser</span>
+      <span class="spacer"></span>
+      <a href="https://github.com/jaivardhanpandey66-create/lily-private-browser" target="_blank" rel="noopener">Source</a>
+      <a href="https://github.com/jaivardhanpandey66-create/lily-private-browser/releases" target="_blank" rel="noopener">Releases</a>
+      <a href="https://github.com/jaivardhanpandey66-create/lily-private-browser/issues" target="_blank" rel="noopener">Issues</a>
+      <a href="https://github.com/jaivardhanpandey66-create/lily-private-browser/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+    </div>
+    <p class="fineprint">Lily runs on the Chromium engine through Electron on desktop and the system WebView on Android. It is an independent project and is not affiliated with Google or the Chromium project. No tracker, no telemetry, no account.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year')?.remove();
+
+  const REPO = 'jaivardhanpandey66-create/lily-private-browser';
+  const releasesUrl = `https://github.com/${REPO}/releases`;
+  const note = document.getElementById('release-note');
+
+  function pick(assets, test) {
+    const asset = assets.find((a) => test(a.name.toLowerCase()));
+    return asset ? asset.browser_download_url : null;
+  }
+
+  async function loadLatest() {
+    try {
+      const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
+        headers: { Accept: 'application/vnd.github+json' }
+      });
+      if (!res.ok) return;
+      const release = await res.json();
+      const assets = release.assets || [];
+      const map = {
+        win: pick(assets, (n) => n.endsWith('.exe')),
+        mac: pick(assets, (n) => n.endsWith('.dmg')) || pick(assets, (n) => n.endsWith('.zip')),
+        linux: pick(assets, (n) => n.endsWith('.appimage')) || pick(assets, (n) => n.endsWith('.deb')),
+        android: pick(assets, (n) => n.endsWith('.apk'))
+      };
+
+      let found = 0;
+      document.querySelectorAll('[data-dl]').forEach((el) => {
+        const url = map[el.dataset.dl];
+        if (url) {
+          el.href = url;
+          found++;
+        }
+      });
+
+      if (release.tag_name) {
+        note.innerHTML = `Latest release <strong>${release.tag_name}</strong> · <a href="${releasesUrl}" target="_blank" rel="noopener">all downloads</a>`;
+      }
+      if (!found) {
+        note.innerHTML = `Builds are being generated. <a href="${releasesUrl}" target="_blank" rel="noopener">See releases</a>`;
+      }
+    } catch (e) {
+      note.innerHTML = `Downloads are on <a href="${releasesUrl}" target="_blank" rel="noopener">GitHub Releases</a>.`;
+    }
+  }
+
+  loadLatest();
+</script>
+</body>
+</html>

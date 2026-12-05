@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/elev"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="6dp">
+
+        <Button
+            android:id="@+id/btn_back"
+            style="@style/NavButton"
+            android:contentDescription="@string/back"
+            android:text="‹" />
+
+        <Button
+            android:id="@+id/btn_forward"
+            style="@style/NavButton"
+            android:contentDescription="@string/forward"
+            android:text="›" />
+
+        <Button
+            android:id="@+id/btn_reload"
+            style="@style/NavButton"
+            android:contentDescription="@string/reload"
+            android:text="⟳" />
+
+        <Button
+            android:id="@+id/btn_home"
+            style="@style/NavButton"
+            android:contentDescription="@string/home"
+            android:text="⌂" />
+
+        <EditText
+            android:id="@+id/url_bar"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_url"
+            android:hint="@string/url_hint"
+            android:imeOptions="actionGo"
+            android:inputType="textUri"
+            android:maxLines="1"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:selectAllOnFocus="true"
+            android:singleLine="true"
+            android:textColor="@color/text"
+            android:textColorHint="@color/dim"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btn_go"
+            style="@style/NavButton"
+            android:layout_width="wrap_content"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="@string/go"
+            android:textColor="@color/accent2"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="@color/bg"
+        android:max="100"
+        android:progressTint="@color/accent"
+        android:visibility="gone" />
+
+    <WebView
+        android:id="@+id/web_view"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/blocked_count"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/elev"
+        android:gravity="center"
+        android:padding="6dp"
+        android:text="@string/privacy_status"
+        android:textColor="@color/dim"
+        android:textSize="11sp" />
+</LinearLayout>
